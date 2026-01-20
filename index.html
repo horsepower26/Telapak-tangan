@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deteksi Keluhan Telapak Tangan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+<div class="bg-white max-w-xl w-full rounded-2xl shadow p-6 space-y-4">
+
+  <div class="flex justify-between items-center">
+    <h1 id="title" class="text-2xl font-bold">Deteksi Keluhan Telapak Tangan</h1>
+    <select id="language" onchange="changeLang()" class="border rounded-lg p-1 text-sm">
+      <option value="id">ID</option>
+      <option value="en">EN</option>
+    </select>
+  </div>
+
+  <p id="disclaimer" class="text-sm text-gray-600">
+    Demo edukasi — bukan alat diagnosis medis.
+  </p>
+
+  <label class="block text-sm font-medium">Ambil / unggah foto telapak tangan</label>
+  <input type="file" accept="image/*" capture="environment" onchange="previewImage(event)" />
+
+  <img id="preview" class="hidden mt-3 rounded-xl max-h-64 object-contain" />
+
+  <label id="areaLabel" class="block text-sm font-medium mt-4">Pilih bagian yang terasa sakit</label>
+  <select id="area" class="mt-1 w-full border rounded-lg p-2">
+    <option value="">-- Pilih --</option>
+    <option value="ibu_jari">Pangkal Ibu Jari</option>
+    <option value="tengah">Tengah Telapak</option>
+    <option value="kelingking">Pangkal Kelingking</option>
+    <option value="pergelangan">Pergelangan</option>
+  </select>
+
+  <button id="btn" onclick="showInfo()" class="w-full bg-blue-600 text-white rounded-xl py-2 mt-4">
+    Lihat Penjelasan
+  </button>
+
+  <div id="result" class="hidden mt-4 p-4 bg-blue-50 rounded-xl"></div>
+
+  <p class="text-xs text-gray-500 mt-2">
+    Jika nyeri berat, bengkak, mati rasa, atau berlangsung lama, segera konsultasi ke tenaga medis.
+  </p>
+
+</div>
+
+<script>
+const text = {
+  id: {
+    title: "Deteksi Keluhan Telapak Tangan",
+    disclaimer: "Demo edukasi — bukan alat diagnosis medis.",
+    areaLabel: "Pilih bagian yang terasa sakit",
+    button: "Lihat Penjelasan",
+    data: {
+      ibu_jari: {
+        title: "Pangkal Ibu Jari",
+        cause: "Overuse, De Quervain syndrome, atau radang sendi.",
+        action: "Istirahatkan tangan, kompres dingin, gunakan thumb brace."
+      },
+      tengah: {
+        title: "Tengah Telapak",
+        cause: "Ketegangan otot atau tekanan berlebih.",
+        action: "Pijat ringan, peregangan, hindari tekanan berulang."
+      },
+      kelingking: {
+        title: "Pangkal Kelingking",
+        cause: "Tekanan saraf ulnaris.",
+        action: "Ubah posisi kerja, istirahatkan tangan."
+      },
+      pergelangan: {
+        title: "Pergelangan",
+        cause: "Carpal tunnel syndrome.",
+        action: "Gunakan wrist brace, kurangi gerakan berulang."
+      }
+    }
+  },
+  en: {
+    title: "Palm Pain Education Tool",
+    disclaimer: "Educational demo — not a medical diagnosis tool.",
+    areaLabel: "Select painful area",
+    button: "View Explanation",
+    data: {
+      ibu_jari: {
+        title: "Thumb Base",
+        cause: "Overuse, De Quervain syndrome, or arthritis.",
+        action: "Rest the hand, apply cold compress, use thumb brace."
+      },
+      tengah: {
+        title: "Palm Center",
+        cause: "Muscle strain or pressure.",
+        action: "Gentle massage, stretching, avoid pressure."
+      },
+      kelingking: {
+        title: "Little Finger Base",
+        cause: "Ulnar nerve pressure.",
+        action: "Change working position, rest the hand."
+      },
+      pergelangan: {
+        title: "Wrist",
+        cause: "Carpal tunnel syndrome.",
+        action: "Use wrist brace, reduce repetitive motion."
+      }
+    }
+  }
+};
+
+let currentLang = "id";
+
+function changeLang() {
+  currentLang = document.getElementById("language").value;
+  document.getElementById("title").innerText = text[currentLang].title;
+  document.getElementById("disclaimer").innerText = text[currentLang].disclaimer;
+  document.getElementById("areaLabel").innerText = text[currentLang].areaLabel;
+  document.getElementById("btn").innerText = text[currentLang].button;
+}
+
+function previewImage(event) {
+  const img = document.getElementById("preview");
+  img.src = URL.createObjectURL(event.target.files[0]);
+  img.classList.remove("hidden");
+}
+
+function showInfo() {
+  const area = document.getElementById("area").value;
+  const result = document.getElementById("result");
+  if (!area) {
+    result.classList.remove("hidden");
+    result.innerHTML = "<b>Pilih area terlebih dahulu.</b>";
+    return;
+  }
+  const d = text[currentLang].data[area];
+  result.classList.remove("hidden");
+  result.innerHTML = `<h3 class='font-bold'>${d.title}</h3>
+    <p><b>Cause:</b> ${d.cause}</p>
+    <p><b>Action:</b> ${d.action}</p>`;
+}
+</script>
+
+</body>
+</html>
